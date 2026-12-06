@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/monster_base.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boar.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="attack_shape"]
+radius = 22.0
+
+[node name="Boar" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+display_name = "Babi Raksasa"
+max_health = 110
+speed = 72.0
+charge_speed = 275.0
+detection_range = 300.0
+attack_range = 72.0
+attack_damage = 12
+material_drops = ["daging", "taring_babi"]
+drop_count = 2
+weakness = "api"
+part_material = "kulit_tebal"
+monster_id = "boar"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 7
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("body_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("attack_shape")

@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/monster_base.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wolf.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="attack_shape"]
+radius = 20.0
+
+[node name="MistWolf" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+display_name = "Serigala Kabut"
+max_health = 130
+speed = 118.0
+charge_speed = 380.0
+detection_range = 330.0
+attack_range = 66.0
+windup_time = 0.35
+recover_time = 0.5
+attack_damage = 13
+material_drops = ["bulu_serigala", "daging"]
+drop_count = 2
+weakness = "api"
+part_material = "bulu_serigala"
+monster_id = "mist_wolf"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 7
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("body_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("attack_shape")

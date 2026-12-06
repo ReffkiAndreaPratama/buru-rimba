@@ -1,0 +1,16 @@
+# Godot 4
+.godot/
+.import/
+*.import
+export.cfg
+export_presets.cfg
+
+# Build output
+build/
+
+# Local Android toolchain (JDK + Android SDK)
+.toolchain/
+
+# OS
+.DS_Store
+Thumbs.db

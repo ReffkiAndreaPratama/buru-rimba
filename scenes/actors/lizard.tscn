@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/monster_base.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lizard.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="attack_shape"]
+radius = 24.0
+
+[node name="Lizard" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+display_name = "Kadal Purba"
+max_health = 150
+speed = 96.0
+charge_speed = 330.0
+detection_range = 340.0
+attack_range = 78.0
+attack_damage = 14
+material_drops = ["sisik_kadal", "ekor_kadal", "daging"]
+drop_count = 3
+weakness = "daun"
+part_material = "ekor_kadal"
+monster_id = "lizard"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 7
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("body_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("attack_shape")
