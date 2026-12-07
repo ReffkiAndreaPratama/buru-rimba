@@ -455,6 +455,7 @@ func _open_quest_panel() -> void:
 func _open_craft_panel() -> void:
 	Audio.play("ui")
 	var vb := _show_panel("Pandai Besi")
+	vb.custom_minimum_size = Vector2(780, 0)
 	var head := Label.new()
 	head.text = "Koin: %d      Armor Lv.%d      Rank: %d" % [GameState.money, GameState.armor_level, GameState.hunter_rank()]
 	head.add_theme_font_size_override("font_size", 16)
@@ -484,9 +485,12 @@ func _open_craft_panel() -> void:
 		var elem_text := ""
 		if elem != "":
 			elem_text = "  •  Elemen: " + str(GameState.ELEMENTS.get(elem, elem))
-		lbl.text = "%s  (%d dmg)%s\n%s" % [w["name"], w["damage"], elem_text, status]
+		if id in GameState.unlocked_weapons:
+			lbl.text = "%s Lv.%d  (%d dmg)%s\n%s" % [w["name"], GameState.weapon_level(id), GameState.weapon_damage(id), elem_text, status]
+		else:
+			lbl.text = "%s  (%d dmg)%s\n%s" % [w["name"], w["damage"], elem_text, status]
 		lbl.add_theme_font_size_override("font_size", 17)
-		lbl.custom_minimum_size = Vector2(430, 0)
+		lbl.custom_minimum_size = Vector2(380, 0)
 		row.add_child(lbl)
 
 		var b := Button.new()
@@ -510,6 +514,22 @@ func _open_craft_panel() -> void:
 					_open_craft_panel()
 			)
 		row.add_child(b)
+
+		if id in GameState.unlocked_weapons and GameState.weapon_level(id) < 3:
+			var lv := GameState.weapon_level(id)
+			var cost := GameState.weapon_upgrade_cost(id)
+			var ub := Button.new()
+			ub.text = "Lv.%d→%d" % [lv, lv + 1]
+			ub.tooltip_text = "Biaya: " + _cost_text(cost)
+			ub.custom_minimum_size = Vector2(100, 48)
+			UiTheme.style_button(ub)
+			ub.disabled = not GameState.can_afford(cost)
+			ub.pressed.connect(func() -> void:
+				if GameState.upgrade_weapon(id):
+					Audio.play("complete")
+					_open_craft_panel()
+			)
+			row.add_child(ub)
 		vb.add_child(row)
 
 	var armor_cost := {"kulit_tebal": 2 + GameState.armor_level * 2}

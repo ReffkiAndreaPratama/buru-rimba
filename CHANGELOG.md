@@ -4,6 +4,20 @@ All notable changes to BURU: Pemburu Rimba are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- Weapon upgrade system: each weapon can reach Lv.3 (+25% damage per level),
+  with material costs shown in the blacksmith panel.
+- Upgrade button in the craft panel; the equipped weapon damage now uses the
+  upgraded value (arrows included).
+- Weapon levels are saved and loaded with the game.
+
+### Changed
+
+- UI test now also checks the upgrade flow.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

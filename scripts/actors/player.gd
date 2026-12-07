@@ -179,7 +179,7 @@ func _shoot_arrow() -> void:
 	proj.position = global_position + facing * 22.0
 	proj.set("direction", facing)
 	proj.set("speed", 540.0)
-	proj.set("damage", _weapon["damage"])
+	proj.set("damage", int(round(float(GameState.effective_weapon_damage()) * (1.0 + GameState.armor_level * 0.04))))
 	proj.set("team", "enemy")
 	get_parent().add_child(proj)
 
@@ -202,7 +202,7 @@ func _check_hits() -> void:
 		if body in _attack_hits or not body.has_method("take_damage"):
 			continue
 		_attack_hits.append(body)
-		var dmg := int(round(float(_weapon["damage"]) * (1.0 + GameState.armor_level * 0.04)))
+		var dmg := int(round(float(GameState.effective_weapon_damage()) * (1.0 + GameState.armor_level * 0.04)))
 		body.call("take_damage", dmg, facing, _weapon.get("element", ""))
 		GameState.hitstop(0.055)
 		var cam := get_viewport().get_camera_2d()

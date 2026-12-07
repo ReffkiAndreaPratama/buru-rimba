@@ -7,6 +7,7 @@ func _ready() -> void:
 	var backup := FileAccess.get_file_as_string(GameState.SAVE_PATH) if had else ""
 
 	GameState.materials["taring_babi"] = GameState.materials.get("taring_babi", 0) + 10
+	GameState.materials["sisik_kadal"] = GameState.materials.get("sisik_kadal", 0) + 10
 	var village: Node = (load("res://scenes/village.tscn") as PackedScene).instantiate()
 	add_child(village)
 	await get_tree().create_timer(0.6).timeout
@@ -22,6 +23,9 @@ func _ready() -> void:
 	var crafted := GameState.craft_weapon("pedang_perisai")
 	print("UI_TEST: craft pedang_perisai=", crafted)
 	print("UI_TEST: achievements=", GameState.achievement_count())
+	var lv_before := GameState.weapon_level("pedang_perisai")
+	var upgraded := GameState.upgrade_weapon("pedang_perisai")
+	print("UI_TEST: upgrade ", lv_before, "->", GameState.weapon_level("pedang_perisai"), " dmg=", GameState.weapon_damage("pedang_perisai"), " ok=", upgraded)
 	var equipped := GameState.equipped_weapon
 	GameState.equip_weapon("pedang_perisai")
 	print("UI_TEST: equip ", equipped, " -> ", GameState.equipped_weapon)

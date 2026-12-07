@@ -149,6 +149,7 @@ var completed_quests := {}
 var achievements := {}
 var total_kills := 0
 var kills_by_monster := {}
+var weapon_levels := {}
 
 # --- state sementara (per sesi) ---
 var active_quest := ""
@@ -269,6 +270,42 @@ func craft_weapon(id: String) -> bool:
 	return true
 
 
+func weapon_level(id: String) -> int:
+	return int(weapon_levels.get(id, 1))
+
+
+func weapon_damage(id: String) -> int:
+	if not WEAPONS.has(id):
+		return 0
+	return int(round(float(WEAPONS[id]["damage"]) * (1.0 + 0.25 * (weapon_level(id) - 1))))
+
+
+func effective_weapon_damage() -> int:
+	return weapon_damage(equipped_weapon)
+
+
+func weapon_upgrade_cost(id: String) -> Dictionary:
+	var lv := weapon_level(id)
+	if lv >= 3:
+		return {}
+	return {"taring_babi": 2 * lv, "sisik_kadal": 1 * lv}
+
+
+func upgrade_weapon(id: String) -> bool:
+	if id not in unlocked_weapons:
+		return false
+	var lv := weapon_level(id)
+	if lv >= 3:
+		return false
+	var cost := weapon_upgrade_cost(id)
+	if not can_afford(cost):
+		return false
+	spend(cost)
+	weapon_levels[id] = lv + 1
+	save_game()
+	return true
+
+
 func equip_weapon(id: String) -> void:
 	if id in unlocked_weapons:
 		equipped_weapon = id
@@ -361,6 +398,7 @@ func save_game() -> void:
 		"achievements": achievements,
 		"total_kills": total_kills,
 		"kills_by_monster": kills_by_monster,
+		"weapon_levels": weapon_levels,
 		"sfx_volume": sfx_volume,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -387,6 +425,7 @@ func load_game() -> void:
 	achievements = _dict_int(parsed.get("achievements", {}))
 	total_kills = int(parsed.get("total_kills", 0))
 	kills_by_monster = _dict_int(parsed.get("kills_by_monster", {}))
+	weapon_levels = _dict_int(parsed.get("weapon_levels", {}))
 	sfx_volume = clampf(float(parsed.get("sfx_volume", 0.8)), 0.0, 1.0)
 
 
