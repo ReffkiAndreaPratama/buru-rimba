@@ -69,7 +69,15 @@ func _build_ground() -> void:
 	rng.seed = hash(str(quest.get("name", "")) + "|" + str(quest.get("monster", "")))
 	var center := Vector2(ARENA_TILES.x * 0.5, ARENA_TILES.y * 0.62) + Vector2(rng.randi_range(-3, 3), rng.randi_range(-2, 2))
 	var pond_center := Vector2(rng.randi_range(6, 14), rng.randi_range(4, 10))
+	var layout := str(quest.get("layout", "biasa"))
 	var pond_r: float = 4.0 * float(theme["pond"])
+	if layout == "rawa":
+		pond_r *= 1.6
+	var rng2 := RandomNumberGenerator.new()
+	rng2.seed = hash(str(quest.get("name", "")) + "|rocks")
+	var rock_centers: Array = []
+	for i in 6:
+		rock_centers.append(Vector2(rng2.randi_range(4, ARENA_TILES.x - 4), rng2.randi_range(4, ARENA_TILES.y - 4)))
 	for y in ARENA_TILES.y:
 		for x in ARENA_TILES.x:
 			var p := Vector2(x, y)
@@ -82,6 +90,11 @@ func _build_ground() -> void:
 				src = int(theme["pond_tile"])
 			if p.distance_to(Vector2(43, 27)) < 5.0:
 				src = 4
+			if layout == "sesak":
+				for rc in rock_centers:
+					if p.distance_to(rc) < 2.6:
+						src = 4
+						break
 			layer.set_cell(Vector2i(x, y), src, Vector2i.ZERO)
 
 	var mod := CanvasModulate.new()
@@ -126,7 +139,12 @@ func _spawn_props() -> void:
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(str(quest.get("name", "")) + "|props") 
+	var layout := str(quest.get("layout", "biasa"))
 	var target_props := 22 + rng.randi_range(0, 10)
+	if layout == "sesak":
+		target_props += 8
+	elif layout == "rawa":
+		target_props -= 5
 	var placed: Array = []
 	var tries := 0
 	while placed.size() < target_props and tries < 500:
@@ -172,9 +190,17 @@ func _spawn_props() -> void:
 			else:
 				_add_prop(bush, p, -1.0)
 		else:
-			if roll < 0.5:
+			var tree_max := 0.5
+			var rock_max := 0.75
+			if layout == "sesak":
+				tree_max = 0.3
+				rock_max = 0.8
+			elif layout == "rawa":
+				tree_max = 0.3
+				rock_max = 0.5
+			if roll < tree_max:
 				_add_prop(tree, p, 9.0)
-			elif roll < 0.75:
+			elif roll < rock_max:
 				_add_prop("res://assets/external/kenney_tiles/rock_med.png", p, 11.0)
 			else:
 				_add_prop(bush, p, -1.0)

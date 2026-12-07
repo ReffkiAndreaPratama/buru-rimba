@@ -4,6 +4,16 @@ All notable changes to BURU: Pemburu Rimba are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- Arena layout variants driven by the quest `layout` field:
+  - `rawa` (swamp): bigger pond, fewer trees, more bushes.
+  - `sesak` (cramped): rock clusters, denser props, fewer trees.
+- Rawa Kabut quests use the swamp layout; Gua Bara and Sarang Akar quests use
+  the cramped layout.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
