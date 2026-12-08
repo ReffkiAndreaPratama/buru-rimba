@@ -35,7 +35,7 @@ Designed **mobile-first** (Android/iOS, landscape) while staying comfortable on 
 - [x] Gold-framed UI (Kenney Fantasy UI Borders) + procedural background music
 - [x] Kenney SFX (UI clicks, footsteps, pickup, slashes) + procedural combat sounds
 - [ ] Armor skills, elements, trap/bomb
-- [x] Android APK export (debug, arm64) - device optimization & release to follow
+- [x] Android APK export (debug, arm64) + release-signed APK (v1.0) — see RELEASE.md for Play Store steps
 
 ## Controls
 
@@ -107,7 +107,13 @@ godot --headless --path . --export-debug "Android" "build/buru-rimba.apk"
 Result: `build/buru-rimba.apk` (arm64-v8a, debug-signed, ready to sideload on a phone).
 The export preset lives in `export_presets.cfg` (package `com.bururimba.game`).
 
-For Google Play: create your own release keystore, fill in the `keystore/release*` options in `export_presets.cfg`, then export with `--export-release`.
+Release build (signed with the project's own release keystore in `.toolchain/release.keystore`, alias `buru`; credentials in `.toolchain/release-signing.txt` — back it up somewhere private!):
+
+```powershell
+godot --headless --path . --export-release "Android" "build/buru-rimba-release.apk"
+```
+
+Result: `build/buru-rimba-release.apk` (v1.0, release-signed, verified with `apksigner`). Before uploading to Google Play you still need an AAB export and the Play Console listing steps — see [`RELEASE.md`](RELEASE.md).
 
 Full details are in section 12 of [`PLAN.md`](PLAN.md).
 
